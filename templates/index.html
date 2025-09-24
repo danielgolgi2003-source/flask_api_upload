@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Catégories de fichiers</title>
+</head>
+<body>
+  <h1>📂 Fichiers disponibles</h1>
+
+  <!-- Formulaire d'upload -->
+  <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" required>
+      <select name="category" required>
+          <option value="">-- Choisir une catégorie --</option>
+          <option value="images">Images</option>
+          <option value="documents">Documents</option>
+          <option value="videos">Vidéos</option>
+      </select>
+      <button type="submit">Uploader</button>
+  </form>
+
+  <!-- Liste des fichiers -->
+  {% for category, files in files_by_category.items() %}
+    <h2>{{ category|capitalize }}</h2>
+    <ul>
+      {% for file in files %}
+        <li>
+          {{ file }}
+          <a href="{{ url_for('download_file', category=category, filename=file) }}">⬇ Télécharger</a>
+          <a href="{{ url_for('delete_file', category=category, filename=file) }}">🗑 Supprimer</a>
+        </li>
+      {% else %}
+        <li><em>Aucun fichier</em></li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</body>
+</html>
